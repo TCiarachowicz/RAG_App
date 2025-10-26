@@ -31,6 +31,8 @@ def index():
         query = request.form.get('query')
         prompt_template = ChatPromptTemplate.from_template(PROMPT_TEMPLATE)
 
+        print(f'Nb of existig docs: {vdb.nb_of_existing_doc}')
+
         if vdb.nb_of_existing_doc() > 0:
             similarity_results = vdb.db.similarity_search_with_score(query, k=3)
             context_text = "\n\n---\n\n".join([doc.page_content for doc, _score in similarity_results])
@@ -43,7 +45,7 @@ def index():
             prompt = prompt_template.format(context='', question=query)
             response_text = model.invoke(prompt)
             sources = ''
-            response = {"Response": response_text, "Sources": sources}
+            response = {"Response": f'Ja nic nie wiem, liczba dokumentówL {vdb.nb_of_existing_doc}', "Sources": sources}
     return render_template('index.html', answer=response, form=form, query=query)
 
 
